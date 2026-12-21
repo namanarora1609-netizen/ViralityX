@@ -25,7 +25,7 @@ interface HookRewrite {
 type Mode = "analyze" | "rewrite";
 
 export default function AiPanel({ text }: { text: string }) {
-  const [status, setStatus] = useState<{ enabled: boolean; model: string } | null>(null);
+  const [status, setStatus] = useState<{ enabled: boolean; model: string; engine?: string } | null>(null);
   const [busy, setBusy] = useState<Mode | null>(null);
   const [analysis, setAnalysis] = useState<AiAnalysis | null>(null);
   const [rewrite, setRewrite] = useState<HookRewrite | null>(null);
@@ -35,7 +35,7 @@ export default function AiPanel({ text }: { text: string }) {
   useEffect(() => {
     fetch("/api/ai/status")
       .then((r) => r.json())
-      .then((d) => setStatus({ enabled: Boolean(d.enabled), model: String(d.model ?? "") }))
+      .then((d) => setStatus({ enabled: Boolean(d.enabled), model: String(d.model ?? ""), engine: d.engine ? String(d.engine) : undefined }))
       .catch(() => setStatus({ enabled: false, model: "" }));
   }, []);
 
@@ -46,7 +46,7 @@ export default function AiPanel({ text }: { text: string }) {
       const res = await fetch(mode === "analyze" ? "/api/ai/analyze" : "/api/ai/rewrite", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ text, engine: "auto" }),
+        body: JSON.stringify({ text }), // engine omitted → the engine chosen in Settings applies
       });
       const data = (await res.json()) as AiResponse & { error?: string };
       if (!res.ok) {
@@ -72,7 +72,7 @@ export default function AiPanel({ text }: { text: string }) {
         </h3>
         {status && (
           <span className={`chip ${status.enabled ? "text-[var(--good)] border-[rgba(74,222,128,0.3)]" : ""}`}>
-            {status.enabled ? `on · ${status.model}` : "off — no GEMINI_API_KEY"}
+            {status.enabled ? `on · ${status.engine ?? status.model}` : "off — no CLI engine or GEMINI_API_KEY"}
           </span>
         )}
         <div className="flex gap-2 ml-auto">

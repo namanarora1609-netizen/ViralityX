@@ -129,7 +129,11 @@ function runCli(bin: string, args: string[], env: Record<string, string>): Promi
     });
     let out = "";
     let err = "";
-    const timer = setTimeout(() => child.kill("SIGKILL"), 90_000);
+    let timedOut = false;
+    const timer = setTimeout(() => {
+      timedOut = true;
+      child.kill("SIGKILL");
+    }, 90_000);
     child.on("error", (e) => {
       clearTimeout(timer);
       reject(new EngineError(`${path.basename(bin)} could not be launched: ${e.message}`));
@@ -146,7 +150,9 @@ function runCli(bin: string, args: string[], env: Record<string, string>): Promi
       else
         reject(
           new EngineError(
-            `${path.basename(bin)} exited with code ${code}${err.trim() ? ` — ${err.trim().slice(-300)}` : out.trim() ? "" : " (no output — is the CLI signed in?)"}`,
+            timedOut
+              ? `${path.basename(bin)} produced no result within 90s and was stopped — is the CLI signed in? (run it once yourself: ${bin} …)`
+              : `${path.basename(bin)} exited with code ${code}${err.trim() ? ` — ${err.trim().slice(-300)}` : out.trim() ? "" : " (no output — is the CLI signed in?)"}`,
           ),
         );
     });
