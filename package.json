@@ -8,8 +8,8 @@
     "start": "next start",
     "lint": "next lint",
     "typecheck": "tsc --noEmit",
-    "desktop": "npm run build && electron .",
-    "desktop:dist": "npm run build && electron-builder",
+    "desktop": "npm run build && node scripts/prepare-standalone.mjs && electron .",
+    "desktop:dist": "npm run build && node scripts/prepare-standalone.mjs && electron-builder",
     "rebuild:electron": "electron-rebuild -f -w better-sqlite3"
   },
   "dependencies": {
