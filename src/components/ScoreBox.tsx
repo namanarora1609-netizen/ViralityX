@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import type { ScoreResult, Insight } from "@/lib/scorer";
+import AiPanel from "@/components/AiPanel";
 
 const KEY_LABELS: Record<string, string> = {
   fav: "Favorite",
@@ -202,6 +203,8 @@ export default function ScoreBox() {
               ))}
             </ul>
           </div>
+
+          <AiPanel text={text} />
         </div>
       )}
     </div>
