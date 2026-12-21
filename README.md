@@ -59,3 +59,24 @@ Copy `.env.example` to `.env` (optional — everything has defaults). DB lands i
 ## License
 
 MIT
+
+
+## AI layer (optional, free)
+
+The scorer's numbers always come from the published weights engine. On top of that, an optional
+AI layer gives a qualitative read (drivers, risks, verdict) and rewrites your opening line.
+
+- **Gemini API (default fallback):** create a free key at [aistudio.google.com/apikey](https://aistudio.google.com/apikey), put `GEMINI_API_KEY=…` in `.env`, restart. No key? The app says so honestly — nothing is faked.
+- **CLI engines:** run the same AI features through `gemini-cli`, `opencode`, or `claude-code` if you have them installed. ViralityX detects the binary on PATH, spawns it headlessly, and reads the JSON it prints — each CLI keeps its own login. Pick an engine and set per-engine config (binary path, extra flags, env) in **Settings → AI engines**. With **Auto**, an installed CLI wins; with none installed it falls back to the Gemini API.
+
+## Desktop app
+
+```bash
+npm run desktop        # build + launch the Electron window
+npm run desktop:dist   # package installers: Windows NSIS, macOS DMG, Linux AppImage
+```
+
+Electron boots the Next standalone server on `localhost:32123` and opens it in a native window
+(`better-sqlite3` is rebuilt for the Electron ABI by `npm run rebuild:electron` — run once after
+installing if you use the desktop app). The Linux AppImage was built and smoke-tested
+(window + server + API healthy); NSIS/DMG configs are ready but were not built on Linux.

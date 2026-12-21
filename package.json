@@ -7,7 +7,10 @@
     "build": "next build",
     "start": "next start",
     "lint": "next lint",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "desktop": "npm run build && electron .",
+    "desktop:dist": "npm run build && electron-builder",
+    "rebuild:electron": "electron-rebuild -f -w better-sqlite3"
   },
   "dependencies": {
     "better-sqlite3": "^13.2.0",
@@ -16,16 +19,63 @@
     "react-dom": "^19.1.0"
   },
   "devDependencies": {
+    "@electron/rebuild": "^4.2.1",
     "@eslint/eslintrc": "^3.3.7",
     "@tailwindcss/postcss": "^4.1.14",
     "@types/better-sqlite3": "^7.6.13",
     "@types/node": "^24",
     "@types/react": "^19",
     "@types/react-dom": "^19",
+    "electron": "^45.8.2",
+    "electron-builder": "^26.18.0",
     "eslint": "^9.39.5",
     "eslint-config-next": "^16.5.3",
     "playwright": "^1.66.1",
     "tailwindcss": "^4.1.14",
     "typescript": "^5"
+  },
+  "main": "electron/main.cjs",
+  "build": {
+    "appId": "com.namanarora1609.viralityx",
+    "productName": "ViralityX",
+    "directories": {
+      "output": "release"
+    },
+    "files": [
+      "electron/**",
+      "server.js",
+      ".next/standalone/**",
+      ".next/static/**",
+      "public/**",
+      "resources/**",
+      "package.json"
+    ],
+    "extraResources": [
+      "resources/icon.png"
+    ],
+    "win": {
+      "target": [
+        "nsis"
+      ],
+      "icon": "resources/icon.png"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true
+    },
+    "mac": {
+      "target": [
+        "dmg"
+      ],
+      "icon": "resources/icon.png"
+    },
+    "linux": {
+      "target": [
+        "AppImage"
+      ],
+      "icon": "resources/icon.png",
+      "category": "Network"
+    },
+    "publish": null
   }
 }
