@@ -8,6 +8,14 @@ interface AiAnalysis {
   risks: { name: string; why: string }[];
 }
 
+interface AiResponse {
+  analysis?: AiAnalysis;
+  before?: string;
+  after?: string;
+  why?: string;
+  engineUsed?: string;
+}
+
 interface HookRewrite {
   before: string;
   after: string;
@@ -21,6 +29,7 @@ export default function AiPanel({ text }: { text: string }) {
   const [busy, setBusy] = useState<Mode | null>(null);
   const [analysis, setAnalysis] = useState<AiAnalysis | null>(null);
   const [rewrite, setRewrite] = useState<HookRewrite | null>(null);
+  const [engine, setEngine] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
 
   useEffect(() => {
@@ -37,15 +46,17 @@ export default function AiPanel({ text }: { text: string }) {
       const res = await fetch(mode === "analyze" ? "/api/ai/analyze" : "/api/ai/rewrite", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ text }),
+        body: JSON.stringify({ text, engine: "auto" }),
       });
-      const data = await res.json();
+      const data = (await res.json()) as AiResponse & { error?: string };
       if (!res.ok) {
         setError(data.error ?? "AI request failed");
         return;
       }
-      if (mode === "analyze") setAnalysis(data.analysis);
-      else setRewrite({ before: data.before, after: data.after, why: data.why });
+      setEngine(data.engineUsed ?? null);
+      if (mode === "analyze" && data.analysis) setAnalysis(data.analysis);
+      if (mode === "rewrite" && data.after && data.why)
+        setRewrite({ before: data.before ?? "", after: data.after, why: data.why });
     } catch {
       setError("Network error");
     } finally {
@@ -57,7 +68,7 @@ export default function AiPanel({ text }: { text: string }) {
     <div className="border-t border-[var(--border)] pt-6 space-y-4">
       <div className="flex flex-wrap items-center gap-3">
         <h3 className="text-xs font-semibold uppercase tracking-widest text-[var(--muted)]">
-          AI layer <span className="normal-case tracking-normal text-[var(--faint)]">· Gemini qualitative pass on top of the weights engine</span>
+          AI layer <span className="normal-case tracking-normal text-[var(--faint)]">· qualitative pass on top of the weights engine{engine ? ` · ran via ${engine}` : ""}</span>
         </h3>
         {status && (
           <span className={`chip ${status.enabled ? "text-[var(--good)] border-[rgba(74,222,128,0.3)]" : ""}`}>

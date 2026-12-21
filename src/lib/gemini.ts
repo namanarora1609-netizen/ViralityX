@@ -30,7 +30,7 @@ export interface HookRewrite {
   why: string;
 }
 
-async function generate(prompt: string): Promise<string> {
+export async function generate(prompt: string): Promise<string> {
   const key = process.env.GEMINI_API_KEY;
   if (!key) throw new AiDisabledError();
   const res = await fetch(`${BASE}/models/${GEMINI_MODEL}:generateContent?key=${key}`, {
@@ -77,10 +77,10 @@ algorithm (twitter/the-algorithm). Key published facts you may reference:
 - External links and spam signals trigger filters (OutOfNetworkCompetitorURLFilter, report weight -369).
 Be concrete and specific to THIS post. Never invent engagement numbers.`;
 
-export async function analyzePost(
+export function buildAnalysisPrompt(
   text: string,
   engineResult: { virality: number; combo: number; strengths: string[]; weaknesses: string[] },
-): Promise<AiAnalysis> {
+): string {
   const prompt = `${ALGO_CONTEXT}
 
 Post to analyze:
@@ -98,10 +98,17 @@ Return ONLY JSON with this exact shape:
  "risks": [{"name": "<short label>", "why": "<why it hurts, referencing algorithm mechanics where true>"}]}
 2-4 drivers, 2-4 risks. Go beyond what the weights engine already said; add angle, tone,
 timing, audience and framing insights.`;
-  return parseJson<AiAnalysis>(await generate(prompt));
+  return prompt;
 }
 
-export async function rewriteHook(text: string): Promise<HookRewrite> {
+export async function analyzePost(
+  text: string,
+  engineResult: { virality: number; combo: number; strengths: string[]; weaknesses: string[] },
+): Promise<AiAnalysis> {
+  return parseJson<AiAnalysis>(await generate(buildAnalysisPrompt(text, engineResult)));
+}
+
+export function buildRewritePrompt(text: string): string {
   const prompt = `${ALGO_CONTEXT}
 
 Post:
@@ -117,7 +124,11 @@ original uses them, under 200 characters.
 Return ONLY JSON:
 {"after": "<the rewritten opening line only>",
  "why": "<one sentence explaining which algorithm mechanics this targets>"}`;
-  return parseJson<HookRewrite>(await generate(prompt));
+  return prompt;
+}
+
+export async function rewriteHook(text: string): Promise<HookRewrite> {
+  return parseJson<HookRewrite>(await generate(buildRewritePrompt(text)));
 }
 
 /** First line of the post — what the hook rewriter treats as "before". */
