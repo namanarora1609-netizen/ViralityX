@@ -18,8 +18,8 @@ export default function FiltersSafety() {
   return (
     <article className="space-y-8 max-w-3xl">
       <div>
-        <h1 className="text-3xl font-bold">5. Filters and safety</h1>
-        <p className="text-[#9a9aa3] mt-2">
+        <h1 className="text-3xl md:text-4xl font-bold tracking-tighter">5. Filters and safety</h1>
+        <p className="text-[var(--muted)] mt-2">
           After the Heavy Ranker scores every candidate, a stack of filters and heuristic scorers
           shapes the final feed. These matter for virality just as much as the neural score — several
           can zero out a post that ranked highly.
@@ -30,7 +30,7 @@ export default function FiltersSafety() {
         {filters.map(([name, desc]) => (
           <div key={name} className="px-5 py-4">
             <p className="font-medium text-sm">{name}</p>
-            <p className="text-sm text-[#b9b9c2] mt-1">{desc}</p>
+            <p className="text-sm text-[#c9c9d1] mt-1">{desc}</p>
           </div>
         ))}
       </div>

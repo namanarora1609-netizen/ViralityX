@@ -49,14 +49,14 @@ export default function TrendingPage() {
     <div className="space-y-6">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <h1 className="text-3xl font-bold">Going viral right now</h1>
-          <p className="text-[#9a9aa3] mt-2 text-sm max-w-2xl">
+          <h1 className="text-3xl md:text-4xl font-bold tracking-tighter">Going viral right now</h1>
+          <p className="text-[var(--muted)] mt-2 text-sm max-w-2xl">
             Live front page of Hacker News via the public Algolia API (free, no key). Each post
             gets ViralityX&apos;s tracker score and a decomposition of why it&apos;s hot. Track any post to
             keep it in SQLite.
           </p>
         </div>
-        <button onClick={() => { setBusy(true); void load(); }} disabled={busy} className="bg-[#4f8cff] disabled:opacity-40 text-white text-sm px-4 py-2 rounded-lg">
+        <button onClick={() => { setBusy(true); void load(); }} disabled={busy} className="bg-[var(--accent)] disabled:opacity-40 text-black text-sm px-4 py-2 rounded-lg font-semibold">
           {busy ? "Loading…" : "Refresh"}
         </button>
       </div>
@@ -69,13 +69,13 @@ export default function TrendingPage() {
             <div className="flex items-start gap-4">
               <div className="text-center shrink-0">
                 <p className="text-2xl font-bold">{p.virality}</p>
-                <p className="text-[10px] text-[#9a9aa3]">viral score</p>
+                <p className="text-[10px] text-[var(--muted)]">viral score</p>
               </div>
               <div className="flex-1 min-w-0">
-                <a href={p.url} target="_blank" rel="noreferrer" className="font-medium hover:text-[#4f8cff]">
+                <a href={p.url} target="_blank" rel="noreferrer" className="font-medium hover:text-[var(--accent)]">
                   {p.title}
                 </a>
-                <p className="text-xs text-[#9a9aa3] mt-1">
+                <p className="text-xs text-[var(--muted)] mt-1">
                   @{p.author} · {p.points} points · {p.comments} comments · {p.ageHours.toFixed(1)}h old
                 </p>
               </div>
@@ -83,20 +83,20 @@ export default function TrendingPage() {
                 <button
                   onClick={() => track(p)}
                   disabled={trackedIds.has(p.sourceId)}
-                  className="text-xs bg-[#1d1d22] border border-[#26262b] hover:border-[#4f8cff] disabled:opacity-40 px-3 py-1.5 rounded-lg"
+                  className="text-xs bg-[#1d1d22] border border-[var(--border)] hover:border-[var(--accent)] disabled:opacity-40 px-3 py-1.5 rounded-lg"
                 >
                   {trackedIds.has(p.sourceId) ? "Tracked ✓" : "Track"}
                 </button>
                 <button
                   onClick={() => setOpenId(openId === p.sourceId ? null : p.sourceId)}
-                  className="text-xs text-[#9a9aa3] hover:text-white px-3 py-1.5"
+                  className="text-xs text-[var(--muted)] hover:text-[var(--text)] px-3 py-1.5"
                 >
                   {openId === p.sourceId ? "Hide why" : "Why is it hot?"}
                 </button>
               </div>
             </div>
             {openId === p.sourceId && (
-              <ul className="mt-3 pt-3 border-t border-[#26262b] space-y-2">
+              <ul className="mt-3 pt-3 border-t border-[var(--border)] space-y-2">
                 {p.decomposition.map((d, i) => (
                   <li key={i} className="text-sm text-[#c9c9d1]">
                     • {d}
@@ -106,7 +106,7 @@ export default function TrendingPage() {
             )}
           </div>
         ))}
-        {!busy && posts.length === 0 && !error && <p className="text-sm text-[#9a9aa3]">No posts loaded yet.</p>}
+        {!busy && posts.length === 0 && !error && <p className="text-sm text-[var(--muted)]">No posts loaded yet.</p>}
       </div>
     </div>
   );

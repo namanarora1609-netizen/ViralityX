@@ -12,8 +12,8 @@ export default function OutOfNetwork() {
   return (
     <article className="space-y-8 max-w-3xl">
       <div>
-        <h1 className="text-3xl font-bold">4. Out-of-network reach (how strangers see you)</h1>
-        <p className="text-[#9a9aa3] mt-2">
+        <h1 className="text-3xl md:text-4xl font-bold tracking-tighter">4. Out-of-network reach (how strangers see you)</h1>
+        <p className="text-[var(--muted)] mt-2">
           Half of your feed comes from people you don&apos;t follow. This is the discovery machinery —
           and it&apos;s built on communities, not follower counts.
         </p>

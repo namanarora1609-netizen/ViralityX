@@ -34,16 +34,16 @@ export default function TrackedPage() {
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="text-3xl font-bold">Tracked posts</h1>
-        <p className="text-[#9a9aa3] mt-2 text-sm">
+        <h1 className="text-3xl md:text-4xl font-bold tracking-tighter">Tracked posts</h1>
+        <p className="text-[var(--muted)] mt-2 text-sm">
           Posts you saved from the viral tracker, persisted in SQLite with their latest scores and
           decompositions.
         </p>
       </div>
-      {!loaded && <p className="text-sm text-[#9a9aa3]">Loading…</p>}
+      {!loaded && <p className="text-sm text-[var(--muted)]">Loading…</p>}
       {loaded && rows.length === 0 && (
-        <p className="text-sm text-[#9a9aa3]">
-          Nothing tracked yet — go to <a className="text-[#4f8cff] underline" href="/trending">Viral now</a> and hit Track.
+        <p className="text-sm text-[var(--muted)]">
+          Nothing tracked yet — go to <a className="text-[var(--accent)] underline" href="/trending">Viral now</a> and hit Track.
         </p>
       )}
       <div className="space-y-3">
@@ -52,10 +52,10 @@ export default function TrackedPage() {
             <div className="flex items-start gap-4">
               <p className="text-2xl font-bold shrink-0">{r.virality}</p>
               <div className="flex-1 min-w-0">
-                <a href={r.url} target="_blank" rel="noreferrer" className="font-medium hover:text-[#4f8cff]">
+                <a href={r.url} target="_blank" rel="noreferrer" className="font-medium hover:text-[var(--accent)]">
                   {r.title}
                 </a>
-                <p className="text-xs text-[#9a9aa3] mt-1">
+                <p className="text-xs text-[var(--muted)] mt-1">
                   {r.source} · @{r.author} · {r.points} points · {r.comments} comments · saved {r.tracked_at}
                 </p>
                 <ul className="mt-2 space-y-1">

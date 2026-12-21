@@ -38,8 +38,8 @@ export default function AlgorithmHub() {
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="text-3xl font-bold">How the algorithm works</h1>
-        <p className="text-[#9a9aa3] mt-2 text-sm max-w-3xl">
+        <h1 className="text-3xl md:text-4xl font-bold tracking-tighter">How the algorithm works</h1>
+        <p className="text-[var(--muted)] mt-2 text-sm max-w-3xl">
           X open-sourced its recommendation pipeline in March 2023 (twitter/the-algorithm and
           twitter/the-algorithm-ml). These explainers are built only from the repos and X&apos;s
           engineering blog — every claim links the file or source it comes from.
@@ -47,9 +47,9 @@ export default function AlgorithmHub() {
       </div>
       <div className="grid md:grid-cols-2 gap-4">
         {pages.map((p) => (
-          <Link key={p.href} href={p.href} className="card p-5 hover:border-[#4f8cff] transition-colors">
+          <Link key={p.href} href={p.href} className="card p-5 hover:border-[var(--accent)] transition-colors">
             <h2 className="font-semibold mb-1">{p.title}</h2>
-            <p className="text-sm text-[#9a9aa3]">{p.desc}</p>
+            <p className="text-sm text-[var(--muted)]">{p.desc}</p>
           </Link>
         ))}
       </div>

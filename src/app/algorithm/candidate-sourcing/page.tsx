@@ -12,8 +12,8 @@ export default function CandidateSourcing() {
   return (
     <article className="space-y-8 max-w-3xl">
       <div>
-        <h1 className="text-3xl font-bold">1. Where posts come from (candidate sourcing)</h1>
-        <p className="text-[#9a9aa3] mt-2">
+        <h1 className="text-3xl md:text-4xl font-bold tracking-tighter">1. Where posts come from (candidate sourcing)</h1>
+        <p className="text-[var(--muted)] mt-2">
           Roughly 500 million posts are created per day. Candidate sourcing narrows that firehose to
           about 1,500 candidates per user, split roughly 50% in-network (people you follow) and 50%
           out-of-network (people you don&apos;t follow).

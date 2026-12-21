@@ -16,7 +16,7 @@ import { useMemo, useState } from "react";
 function slider(label: string, value: number, set: (v: number) => void, max: number) {
   return (
     <label className="block text-sm space-y-1">
-      <span className="flex justify-between text-[#b9b9c2]">
+      <span className="flex justify-between text-[#c9c9d1]">
         <span>{label}</span>
         <span className="tabular-nums text-white">{value.toLocaleString()}</span>
       </span>
@@ -26,7 +26,7 @@ function slider(label: string, value: number, set: (v: number) => void, max: num
         max={max}
         value={value}
         onChange={(e) => set(Number(e.target.value))}
-        className="w-full accent-[#4f8cff]"
+        className="w-full accent-[var(--accent)]"
       />
     </label>
   );
@@ -59,8 +59,8 @@ export default function RankingFormula() {
   return (
     <article className="space-y-8 max-w-3xl">
       <div>
-        <h1 className="text-3xl font-bold">3. The ranking formula, interactive</h1>
-        <p className="text-[#9a9aa3] mt-2">
+        <h1 className="text-3xl md:text-4xl font-bold tracking-tighter">3. The ranking formula, interactive</h1>
+        <p className="text-[var(--muted)] mt-2">
           Two published facts drive this page. First, engagement terms enter the score weighted by
           the Heavy Ranker weights — replies (13.5) dominate favorites (0.5). Second, Earlybird
           applies log-scaled engagement and an age decay with a published half-life of 360 minutes
@@ -92,18 +92,18 @@ export default function RankingFormula() {
               const v = t.w * Math.log1p(t.count);
               return (
                 <div key={t.key} className="flex items-center gap-3 text-sm">
-                  <span className="w-40 shrink-0 text-[#b9b9c2]">
+                  <span className="w-40 shrink-0 text-[#c9c9d1]">
                     {t.w} × log(1+{t.label})
                   </span>
-                  <div className="flex-1 h-2 bg-[#1c1c21] rounded overflow-hidden">
-                    <div className="h-full bg-[#4f8cff] rounded" style={{ width: `${(v / maxTerm) * 100}%` }} />
+                  <div className="flex-1 h-2 bg-[rgba(255,255,255,0.06)] rounded overflow-hidden">
+                    <div className="h-full bg-[var(--accent)] rounded" style={{ width: `${(v / maxTerm) * 100}%` }} />
                   </div>
                   <span className="w-12 text-right tabular-nums">{v.toFixed(1)}</span>
                 </div>
               );
             })}
           </div>
-          <p className="text-sm text-[#b9b9c2] pt-2 border-t border-[#26262b]">
+          <p className="text-sm text-[#c9c9d1] pt-2 border-t border-[var(--border)]">
             Engagement score: <span className="text-white font-semibold tabular-nums">{engagement.toFixed(2)}</span>
             <br />
             × age decay: <span className="text-white font-semibold tabular-nums">{decay.toFixed(3)}</span>
@@ -113,7 +113,7 @@ export default function RankingFormula() {
           </p>
           <div className="flex items-end gap-3">
             <p className="text-5xl font-bold tabular-nums">{virality}</p>
-            <p className="text-xs text-[#9a9aa3] pb-1">ViralityX 0–100 normalization</p>
+            <p className="text-xs text-[var(--muted)] pb-1">ViralityX 0–100 normalization</p>
           </div>
           <p className="text-sm text-[#c9c9d1]">
             {replies < 20 && likes > 500
